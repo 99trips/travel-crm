@@ -8,7 +8,7 @@ export default function Login() {
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
-    // Use localhost API in dev; empty string will use relative path in prod
+    // Use localhost API in dev; production uses relative path
     const API_BASE = window.location.hostname === "localhost" ? "http://localhost:5000" : "";
 
     const handleSubmit = async (e) => {
@@ -87,6 +87,8 @@ export default function Login() {
                 <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                     <input
                         type="email"
+                        id="email"
+                        name="email"
                         placeholder="Email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -95,6 +97,8 @@ export default function Login() {
                     />
                     <input
                         type="password"
+                        id="password"
+                        name="password"
                         placeholder="Password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
