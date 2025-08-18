@@ -1,8 +1,8 @@
 const companyApi = {
   getCompanyProfile: async () => {
-    // Mock API call
+    // Mock API call - In production, this should fetch from actual API
     return Promise.resolve({
-      name: 'Travel Inc.',
+      name: 'Wildxpro',
       logoUrl: 'https://via.placeholder.com/150',
       themeColor: '#2563eb',
     });

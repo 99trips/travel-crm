@@ -46,7 +46,8 @@ export default function Login() {
 
             // Redirect by role if backend provides it
             const role = data?.user?.role;
-            if (role === "admin") navigate("/admin/dashboard");
+            if (role === "superadmin") navigate("/dashboard");
+            else if (role === "admin") navigate("/admin/dashboard");
             else if (role === "agent") navigate("/agent/dashboard");
             else if (role === "hotelier") navigate("/hotelier/dashboard");
             else navigate("/dashboard");
@@ -78,7 +79,7 @@ export default function Login() {
                         <img src={localStorage.getItem("companyLogo")} alt="logo"
                             style={{ height: 56, objectFit: "contain", marginBottom: 8 }} />
                     ) : null}
-                    <h2 style={{ margin: 0, fontSize: 20 }}>{localStorage.getItem("companyName") || "Travnok"}</h2>
+                    <h2 style={{ margin: 0, fontSize: 20 }}>{localStorage.getItem("companyName") || "Wildxpro"}</h2>
                 </div>
 
                 {error && <div style={{ color: "#dc2626", marginBottom: 12, textAlign: "center" }}>{error}</div>}
