@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 
 // Pages
 import Login from "./pages/Login";
+import Invite from "./pages/Invite";
+import Register from "./pages/Register";
 import EnhancedDashboard from "./pages/EnhancedDashboard";
 import EnhancedLeadManagement from "./pages/EnhancedLeadManagement";
 import QuotationBuilder from "./pages/QuotationBuilder";
@@ -22,8 +24,10 @@ function App() {
     return (
         <Router>
             <Routes>
-                {/* Login route */}
+                {/* Public routes */}
                 <Route path="/login" element={<Login />} />
+                <Route path="/invite" element={<Invite />} />
+                <Route path="/register" element={<Register />} />
 
                 {/* Protected routes */}
                 <Route

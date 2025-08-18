@@ -16,3 +16,16 @@ export const getAuthToken = () => {
 export const getCurrentOrgId = () => {
     return localStorage.getItem('currentOrgId');
 };
+
+// CORS configuration for production
+export const getCorsConfig = () => {
+    const isProduction = import.meta.env.PROD;
+    return {
+        origin: isProduction
+            ? ['https://your-frontend.vercel.app', 'https://*.vercel.app']
+            : ['http://localhost:3001', 'http://localhost:5173'],
+        credentials: true,
+        methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
+    };
+};

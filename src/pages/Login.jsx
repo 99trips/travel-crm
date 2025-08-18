@@ -8,7 +8,7 @@ export default function Login() {
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
-    // Use localhost API in dev; empty string will use relative path in prod
+    // Use localhost API in dev; production uses relative path
     const API_BASE = window.location.hostname === "localhost" ? "http://localhost:5000" : "";
 
     const handleSubmit = async (e) => {
@@ -46,7 +46,8 @@ export default function Login() {
 
             // Redirect by role if backend provides it
             const role = data?.user?.role;
-            if (role === "admin") navigate("/admin/dashboard");
+            if (role === "superadmin") navigate("/dashboard");
+            else if (role === "admin") navigate("/admin/dashboard");
             else if (role === "agent") navigate("/agent/dashboard");
             else if (role === "hotelier") navigate("/hotelier/dashboard");
             else navigate("/dashboard");
@@ -78,7 +79,7 @@ export default function Login() {
                         <img src={localStorage.getItem("companyLogo")} alt="logo"
                             style={{ height: 56, objectFit: "contain", marginBottom: 8 }} />
                     ) : null}
-                    <h2 style={{ margin: 0, fontSize: 20 }}>{localStorage.getItem("companyName") || "Travnok"}</h2>
+                    <h2 style={{ margin: 0, fontSize: 20 }}>{localStorage.getItem("companyName") || "Wildxpro"}</h2>
                 </div>
 
                 {error && <div style={{ color: "#dc2626", marginBottom: 12, textAlign: "center" }}>{error}</div>}
@@ -86,6 +87,8 @@ export default function Login() {
                 <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                     <input
                         type="email"
+                        id="email"
+                        name="email"
                         placeholder="Email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -94,6 +97,8 @@ export default function Login() {
                     />
                     <input
                         type="password"
+                        id="password"
+                        name="password"
                         placeholder="Password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
@@ -117,6 +122,16 @@ export default function Login() {
                         {loading ? "Logging in..." : "Login Now"}
                     </button>
                 </form>
+
+                <div style={{ marginTop: 16, textAlign: "center", fontSize: 14 }}>
+                    <a href="/invite" style={{ color: "#2563eb", textDecoration: "none" }}>
+                        Invite Team Member
+                    </a>
+                    <span style={{ margin: "0 8px", color: "#9ca3af" }}>•</span>
+                    <a href="/register" style={{ color: "#2563eb", textDecoration: "none" }}>
+                        Register with Invitation
+                    </a>
+                </div>
             </div>
         </div>
     );
