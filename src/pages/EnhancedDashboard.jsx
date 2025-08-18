@@ -22,7 +22,12 @@ function EnhancedDashboard() {
         <div className="enhanced-dashboard">
             <div className="dashboard-header">
                 <h1>Enhanced Dashboard</h1>
-                <button onClick={() => setIsModalOpen(true)} className="add-lead-button">Import Hotels</button>
+                <div className="dashboard-actions">
+                    <button onClick={() => setIsModalOpen(true)} className="add-lead-button">Import Hotels</button>
+                    <button onClick={() => window.location.href = '/invite'} className="invite-user-button">
+                        Invite User
+                    </button>
+                </div>
             </div>
             <div className="stats">
                 <h2>Total Revenue: {stats.totalRevenue}</h2>

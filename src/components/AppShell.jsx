@@ -13,6 +13,8 @@ const AppShell = ({ children }) => {
         return [
           { path: '/dashboard', name: 'Dashboard' },
           { path: '/leads', name: 'Leads' },
+          { path: '/users', name: 'Users' },
+          { path: '/invite', name: 'Invite User' },
           { path: '/accounts', name: 'Accounts' },
           { path: '/transport', name: 'Transport' },
           { path: '/reservations', name: 'Reservations' },

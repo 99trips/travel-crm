@@ -117,6 +117,16 @@ export default function Login() {
                         {loading ? "Logging in..." : "Login Now"}
                     </button>
                 </form>
+
+                <div style={{ marginTop: 16, textAlign: "center", fontSize: 14 }}>
+                    <a href="/invite" style={{ color: "#2563eb", textDecoration: "none" }}>
+                        Invite Team Member
+                    </a>
+                    <span style={{ margin: "0 8px", color: "#9ca3af" }}>•</span>
+                    <a href="/register" style={{ color: "#2563eb", textDecoration: "none" }}>
+                        Register with Invitation
+                    </a>
+                </div>
             </div>
         </div>
     );
